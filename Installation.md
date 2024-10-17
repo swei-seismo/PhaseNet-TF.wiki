@@ -37,7 +37,7 @@ The reason is that `poetry.lock` is infered from my local Python environment on 
 
 ## Check if it works
 
-Firstly, [download](https://www.dropbox.com/scl/fo/ufj5155z83sst6g0vc0cz/AGwKh0GMtJ6NAPVdUNy1xEQ?rlkey=3lbs4pkc2pp96vape7uqwy2ml&st=yte7v96m&dl=0) example dataset to the data directory. They are too large to be placed on GitHub. (Warning: as the files are more than 20GB, it may take a while to download the dataset).
+Firstly, [download]() example dataset to the data directory. They are too large to be placed on GitHub. (Warning: as the files are more than 20GB, it may take a while to download the dataset).
 
 Then run the following command:
 ```sh
