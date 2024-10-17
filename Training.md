@@ -1,6 +1,6 @@
 # Dataset
 
-As is widely accepted, deep learning is an integration of data, model, and computing. To train PhaseNet-TF, we need to prepare the dataset first. PhaseNet uses format exactly the same as [Standard Format for Seismic Event Data](https://ai4eps.github.io/homepage/ml4earth/seismic_event_format1/) in AI4EPS project, makes it consistent with PhaseNet. Readers can also refer to the [example dataset](https://www.dropbox.com/scl/fo/ufj5155z83sst6g0vc0cz/AGwKh0GMtJ6NAPVdUNy1xEQ?rlkey=3lbs4pkc2pp96vape7uqwy2ml&st=yte7v96m&dl=0) that I have used to train PhaseNet-TF using Tonga dataset, and `src/data/components/ai4eps.py` about how they are read and processed in PhaseNet-TF.
+As is widely accepted, deep learning is an integration of data, model, and computing. To train PhaseNet-TF, we need to prepare the dataset first. PhaseNet uses format exactly the same as [Standard Format for Seismic Event Data](https://ai4eps.github.io/homepage/ml4earth/seismic_event_format1/) in AI4EPS project, makes it consistent with PhaseNet. Readers can also refer to the [example dataset]() that I have used to train PhaseNet-TF using Tonga dataset, and `src/data/components/ai4eps.py` about how they are read and processed in PhaseNet-TF.
 
 It's better to have a script that can directly convert mseed files and some input catalog text files to AI4EPS HDF5 format. However, they should locate somewhere in my research directory and I couldn't find them now. I will update them ASAP or write a new one if it's not found.
 
