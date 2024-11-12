@@ -14,7 +14,7 @@ Additionally, to support GPU training and inference, it's adviced to have Nvidia
 
 Follow the [installation instruction](https://python-poetry.org/docs/#installation).
 
-> If you install poetry using conda, it's advised to install it in the base directory. Otherwise, create a new virtual environment before the installation of PhaseNet-TF.
+> If you install `Poetry` using `conda`, it's advised to install it in the base directory. Otherwise, create a new virtual environment before the installation of `PhaseNet-TF`.
 
 It should be noticed that Poetry doesn't install Python, and will use the Python from the system environment. As "By default, Poetry will try to use the Python version used during Poetry’s installation to create the virtual environment for the current project."
 
