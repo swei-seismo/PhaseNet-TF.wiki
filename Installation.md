@@ -18,7 +18,11 @@ Follow the [installation instruction](https://python-poetry.org/docs/#installati
 
 It should be noticed that Poetry doesn't install Python, and will use the Python from the system environment. As "By default, Poetry will try to use the Python version used during Poetry’s installation to create the virtual environment for the current project."
 
-PhaseNet-TF requres at least Python 3.12. Readers can set up a Conda virtual environment with Python 3.12 if needed.
+PhaseNet-TF requires at least Python 3.12. Readers can set up a Conda virtual environment with Python 3.12 if needed, run:
+
+```sh
+conda create -n name_of_env python=3.12
+```
 
 ## Clone PhaseNet-TF
 
@@ -36,6 +40,13 @@ poetry install
 ```
 
 The reason is that `poetry.lock` is infered from my local Python environment on MSU ICER, and sometimes can be outdated. So when resolving environment in your case using my system environment, it will always be pretty slow to install packages.
+
+If you need to create an environment based on conda virtual environment and would like to install the PhaseNet-TF in the conda environment (recommended), you can set `virtualenvs.create` as false before installing, for example:
+```sh
+conda activate name_of_env
+poetry config virtualenvs.create false
+poetry install
+```
 
 ## Check if it works
 
