@@ -47,6 +47,7 @@ conda activate name_of_env
 poetry config virtualenvs.create false
 poetry install
 ```
+The commands set the `virtualenvs.create` for the project as false permanently.
 
 ## Check if it works
 
