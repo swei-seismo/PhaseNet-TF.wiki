@@ -14,12 +14,6 @@ Additionally, to support GPU training and inference, it's adviced to have Nvidia
 
 Follow the [installation instruction](https://python-poetry.org/docs/#installation).
 
-> If you install `Poetry` using `conda`, it's advised to install it in the base directory with
-```
-conda install poetry
-```
-Otherwise, create a new virtual environment before the installation of `PhaseNet-TF`.
-
 It should be noticed that Poetry doesn't install Python, and will use the Python from the system environment. As "By default, Poetry will try to use the Python version used during Poetry’s installation to create the virtual environment for the current project."
 
 PhaseNet-TF requires at least Python 3.12. Readers can set up a Conda virtual environment with Python 3.12 if needed, run:
@@ -27,6 +21,8 @@ PhaseNet-TF requires at least Python 3.12. Readers can set up a Conda virtual en
 ```sh
 conda create -n name_of_env python=3.12
 ```
+
+> If the environment is set up on MSU ICER, you can load the Poetry module, for example `module load Poetry/1.8.3`.
 
 ## Clone PhaseNet-TF
 
@@ -40,10 +36,10 @@ cd PhaseNet-TF
 It's adviced to delete `poetry.lock` for the first time installation, and then run:
 
 ```sh
-poetry install
+poetry install --no-root
 ```
 
-The reason is that `poetry.lock` is infered from my local Python environment on MSU ICER, and sometimes can be outdated. So when resolving environment in your case using my system environment, it will always be pretty slow to install packages.
+The reason is that `poetry.lock` is inferred from my local Python environment on MSU ICER, and sometimes can be outdated. So when resolving environment in your case using my system environment, it will always be pretty slow to install packages.
 
 If you need to create an environment based on conda virtual environment and would like to install the PhaseNet-TF in the conda environment (recommended), you can set `virtualenvs.create` as false before installing, for example:
 ```sh
@@ -51,18 +47,15 @@ conda activate name_of_env
 poetry config virtualenvs.create false
 poetry install
 ```
-The commands set the `virtualenvs.create` for the project as false permanently.
 
 ## Check if it works
 
-Firstly, [download]() example dataset to the data directory. They are too large to be placed on GitHub. (Warning: as the files are more than 20GB, it may take a while to download the dataset).
-
-Then run the following command:
+An [example dataset](https://github.com/swei-seismo/PhaseNet-TF/tree/main/dataset) is prepared for testing. Run the following command:
 ```sh
-python scripts/ai4eps_h5_to_chunks.py data/waveform.h5 data/waveform
+python scripts/ai4eps_h5_to_chunks.py dataset/waveform.h5 dataset/waveform
 ```
 
-After running the command, in `data/waveform`, lots of small HDF5 files with event name as filename will be created. This is useful for fast loading training dataset. Check `src/data/components/ai4eps.py` for details.
+After running the command, in `dataset/waveform`, small HDF5 files with event name as filename will be created. This is useful for fast loading training dataset. Check `src/data/components/ai4eps.py` for details.
 
 After succesfully setting up the data directory, we can run:
 ```sh
