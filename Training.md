@@ -1,8 +1,8 @@
 # Dataset
 
-As is widely accepted, deep learning is an integration of data, model, and computing. To train PhaseNet-TF, we need to prepare the dataset first. PhaseNet uses format exactly the same as [Standard Format for Seismic Event Data](https://ai4eps.github.io/homepage/ml4earth/seismic_event_format1/) in AI4EPS project, makes it consistent with PhaseNet. Readers can also refer to the [example dataset](https://github.com/swei-seismo/PhaseNet-TF/tree/main/example_data) that I have used to train PhaseNet-TF using Tonga dataset, and `src/data/components/ai4eps.py` about how they are read and processed in PhaseNet-TF.
+As is widely accepted, deep learning is an integration of data, model, and computing. To train PhaseNet-TF, we need to prepare the dataset first. PhaseNet uses format exactly the same as [Standard Format for Seismic Event Data](https://ai4eps.github.io/homepage/ml4earth/seismic_event_format1/) in AI4EPS project, makes it consistent with PhaseNet. Readers can also refer to the [example dataset](https://github.com/swei-seismo/PhaseNet-TF/tree/main/dataset) prepared for the Alaska peninsula, and `src/data/components/ai4eps.py` about how they are read and processed in PhaseNet-TF. If you would like to store the directory in a different directory, simply change the `data_dir` under `/configs/paths/default.yaml`.
 
-It's better to have a script that can directly convert mseed files and some input catalog text files to AI4EPS HDF5 format. However, they should locate somewhere in my research directory and I couldn't find them now. I will update them ASAP or write a new one if it's not found.
+An example of script converting mseed files and some input catalog text files to AI4EPS HDF5 format can be found in the [Hugging Face repo]().
 
 # How to train PhaseNet-TF
 
@@ -40,10 +40,10 @@ Readers may refer to [Hydra Submitit Launcher plugin doc](https://hydra.cc/docs/
 
 It's adviced to run a job with smaller number of GPUs and timeout to test how much time is needed to finish model training. Additionally, running the above `python -m src.train` command will submit a job and wait for the job completion. Although killing it will not cancel the Slurm job, it's adviced to open a `screen` terminal and run the command there.
 
-# Monitor PhaseNet-TF trainning
+# Monitor PhaseNet-TF training
 
-PhaseNet-TF supports two logging menthod, as specified in `configs/logger`. One is the simple csv logging, which will log all the training information (like loss per step/epoch, metrics, checkpoint) directly in the logging directory. This one is adviced only for debugging purpose.
+PhaseNet-TF supports two logging menthod, as specified in `configs/logger` and `- override /logger`. One is the simple csv logging, which will log all the training information (like loss per step/epoch, metrics, checkpoint) directly in the logging directory. This one is adviced only for debugging purpose.
 
-Another one is wandb (Weights & Biases) as being configured in `configs/logger/wandb.yaml`. There is no need to override flags defined here as they are already defined. However, before logging in wandb, you have to log-in in terminal, with reference to the [document](https://docs.wandb.ai/ref/cli/wandb-login/). After succesfully logging, there is no need to log-in again.
+Another one is wandb (Weights & Biases) as being configured in `configs/logger/wandb.yaml`. There is no need to override flags defined here as they are already defined. However, before logging in wandb, you have to log-in in terminal with `wandb init`, with reference to the [document](https://docs.wandb.ai/ref/cli/wandb-login/). After succesfully logging, there is no need to log-in again.
 
 Why do I choose wandb? It's free with a large amount of storage. It can not only show the loss/metrics curve, but can also show figures, which is important to check if PhaseNet-TF detects phases correctly or not. It can also save checkpoint after succesfully trainning, and can associate the checkpoints with a specific run of model training.
