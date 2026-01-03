@@ -16,11 +16,7 @@ Follow the [installation instruction](https://python-poetry.org/docs/#installati
 
 It should be noticed that Poetry doesn't install Python, and will use the Python from the system environment. As "By default, Poetry will try to use the Python version used during Poetry’s installation to create the virtual environment for the current project."
 
-PhaseNet-TF requires at least Python 3.12. Readers can set up a Conda virtual environment with Python 3.12 if needed, run:
-
-```sh
-conda create -n name_of_env python=3.12
-```
+PhaseNet-TF requires at least Python 3.12.
 
 > If the environment is set up on MSU ICER, you can load the Poetry module, for example `module load Poetry/1.8.3`.
 
