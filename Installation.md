@@ -37,18 +37,20 @@ poetry install
 
 The reason is that `poetry.lock` is inferred from my local Python environment on MSU ICER, and sometimes can be outdated. So when resolving environment in your case using my system environment, it will always be pretty slow to install packages.
 
+To start a poetry virtual environment, use `poetry run your_command` or `source .venv/bin/activate`
+
 ## Check if it works
 
 An [example dataset](https://github.com/swei-seismo/PhaseNet-TF/tree/main/dataset) is prepared for testing. Run the following command:
 ```sh
-python scripts/ai4eps_h5_to_chunks.py dataset/waveform.h5 dataset/waveform
+poetry run python scripts/ai4eps_h5_to_chunks.py dataset/waveform.h5 dataset/waveform
 ```
 
 After running the command, in `dataset/waveform`, small HDF5 files with event name as filename will be created. This is useful for fast loading training dataset. Check `src/data/components/ai4eps.py` for details.
 
 After succesfully setting up the data directory, we can run:
 ```sh
-python -m src.train experiment=icer_dev
+poetry run python -m src.train experiment=icer_dev
 ```
 
 Note `icer_dev` might not work for your specific environment. You may also want to adjust `trainer.device` to select the GPUs in case some doesn't have enough GPU memory or is used by others.
