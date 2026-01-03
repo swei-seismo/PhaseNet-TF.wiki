@@ -18,7 +18,7 @@ It should be noticed that Poetry doesn't install Python, and will use the Python
 
 PhaseNet-TF requires at least Python 3.12.
 
-> If the environment is set up on MSU ICER, you can load the Poetry module, for example `module load Poetry/1.8.3`.
+> If the environment is set up on MSU ICER, you can load the Poetry module, for example `module load Poetry/1.8.3`, and set `poetry config virtualenvs.in-project true` to create virtual environment by default.
 
 ## Clone PhaseNet-TF
 
@@ -32,17 +32,10 @@ cd PhaseNet-TF
 It's adviced to delete `poetry.lock` for the first time installation, and then run:
 
 ```sh
-poetry install --no-root
+poetry install
 ```
 
 The reason is that `poetry.lock` is inferred from my local Python environment on MSU ICER, and sometimes can be outdated. So when resolving environment in your case using my system environment, it will always be pretty slow to install packages.
-
-If you need to create an environment based on conda virtual environment and would like to install the PhaseNet-TF in the conda environment (recommended), you can set `virtualenvs.create` as false before installing, for example:
-```sh
-conda activate name_of_env
-poetry config virtualenvs.create false
-poetry install
-```
 
 ## Check if it works
 
