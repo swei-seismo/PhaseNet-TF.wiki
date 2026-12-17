@@ -66,6 +66,20 @@ ckpt_path: /mnt/home/xiziyi/Packages_Research/PhaseNet-TF/models/model.ckpt
 
 `save_prediction_stream` and `save_waveform_stream` should only be set as true when you want to debug or save data for plotting purpose. These files can be large when dealing with years long of seismic data.
 
+## Optional settings
+
+Set these in the experiment config only if you need to change the defaults:
+
+```yaml
+data:
+  stream_preprocess: true  # preprocess raw waveforms; default false expects preprocessed 40 Hz data
+  num_workers: 4           # data loading processes
+
+checkpoint_path: /path/to/dir  # resume by skipping recorded windows; default null
+```
+
+When resuming, keep the same output directory. An interrupted run may duplicate some picks.
+
 # Perform model inference
 
 Similar to the model training, you can simply run command like:
